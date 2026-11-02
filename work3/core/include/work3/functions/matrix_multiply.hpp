@@ -70,11 +70,11 @@ void matrix_multiply_shmem(
     return;
   }
 
-  const dim3 block_size(kernels::TILE_SIZE, kernels::TILE_SIZE);
-  const dim3 grid_size(static_cast<unsigned int>((result.ncols() + kernels::TILE_SIZE - 1)
-                                                 / kernels::TILE_SIZE),
+  const dim3 block_size(kernels::tile_size, kernels::tile_size);
+  const dim3 grid_size(static_cast<unsigned int>((result.ncols() + kernels::tile_size - 1)
+                                                 / kernels::tile_size),
       static_cast<unsigned int>(
-          (result.nrows() + kernels::TILE_SIZE - 1) / kernels::TILE_SIZE));
+          (result.nrows() + kernels::tile_size - 1) / kernels::tile_size));
 
   kernels::kernel_matmul_shmem<<<grid_size, block_size>>>(
       lhs.view(), rhs.view(), result.view());

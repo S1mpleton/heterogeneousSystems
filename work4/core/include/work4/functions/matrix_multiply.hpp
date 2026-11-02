@@ -43,9 +43,9 @@ void matrix_multiply_wmma(
   const dim3 block_size(32, warp_count_y);
 
   const dim3 grid_size(
-      static_cast<unsigned int>((result.ncols() + kernels::WMMA_N - 1) / kernels::WMMA_N),
-      static_cast<unsigned int>((result.nrows() + (kernels::WMMA_M * warp_count_y) - 1)
-                                / (kernels::WMMA_M * warp_count_y)));
+      static_cast<unsigned int>((result.ncols() + kernels::wmma_n - 1) / kernels::wmma_n),
+      static_cast<unsigned int>((result.nrows() + (kernels::wmma_m * warp_count_y) - 1)
+                                / (kernels::wmma_m * warp_count_y)));
 
   kernels::kernel_matmul_wmma<<<grid_size, block_size>>>(
       lhs.view(), rhs.view(), result.view());

@@ -1,6 +1,6 @@
 {
   "context": {
-    "date": "2026-10-25T18:37:56+00:00",
+    "date": "2026-10-26T09:10:54+00:00",
     "host_name": "2e512192d087",
     "executable": "./build/work4/benchmarks/hsys_benchmarks",
     "num_cpus": 12,
@@ -33,7 +33,7 @@
         "num_sharing": 12
       }
     ],
-    "load_avg": [1.73047,1.6626,1.60693],
+    "load_avg": [1.17578,0.86084,0.840332],
     "library_version": "v1.9.5",
     "library_build_type": "debug",
     "json_schema_version": 1
@@ -48,11 +48,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 13322,
-      "real_time": 6.0677527095448255e+01,
-      "cpu_time": 1.1649463166191262e+02,
+      "iterations": 12372,
+      "real_time": 6.3605894559239836e+01,
+      "cpu_time": 1.1833898318784352e+02,
       "time_unit": "us",
-      "items_per_second": 1.3500879802028921e+08
+      "items_per_second": 1.2879309467726012e+08
     },
     {
       "name": "BM_CudaMatrixMulNaive/32/manual_time",
@@ -63,11 +63,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 17075,
-      "real_time": 3.0611391145501372e+01,
-      "cpu_time": 5.3210785124450943e+01,
+      "iterations": 13175,
+      "real_time": 5.3514026203519499e+01,
+      "cpu_time": 9.8872820113852001e+01,
       "time_unit": "us",
-      "items_per_second": 2.1409023748217051e+09
+      "items_per_second": 1.2246508934080133e+09
     },
     {
       "name": "BM_CudaMatrixMulNaive/64/manual_time",
@@ -78,11 +78,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 19780,
-      "real_time": 3.4393441456174870e+01,
-      "cpu_time": 5.8583627502527804e+01,
+      "iterations": 11959,
+      "real_time": 5.9519526360301185e+01,
+      "cpu_time": 1.0969634041307800e+02,
       "time_unit": "us",
-      "items_per_second": 1.5243836551455986e+10
+      "items_per_second": 8.8086722469232197e+09
     },
     {
       "name": "BM_CudaMatrixMulNaive/128/manual_time",
@@ -93,11 +93,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 19526,
-      "real_time": 3.3808924297057253e+01,
-      "cpu_time": 5.6173353118918385e+01,
+      "iterations": 12695,
+      "real_time": 5.5266243374754815e+01,
+      "cpu_time": 1.0414560543521073e+02,
       "time_unit": "us",
-      "items_per_second": 1.2405907869612621e+11
+      "items_per_second": 7.5892692245406448e+10
     },
     {
       "name": "BM_CudaMatrixMulNaive/256/manual_time",
@@ -108,11 +108,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 10253,
-      "real_time": 5.8931662506412948e+01,
-      "cpu_time": 8.2406218570174488e+01,
+      "iterations": 8528,
+      "real_time": 8.5143602258345808e+01,
+      "cpu_time": 1.3563778494371488e+02,
       "time_unit": "us",
-      "items_per_second": 5.6937867646867432e+11
+      "items_per_second": 3.9409222901079431e+11
     },
     {
       "name": "BM_CudaMatrixMulNaive/512/manual_time",
@@ -123,11 +123,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 3105,
-      "real_time": 2.4483199997800585e+02,
-      "cpu_time": 2.9463251787439611e+02,
+      "iterations": 2780,
+      "real_time": 2.5683371488460523e+02,
+      "cpu_time": 3.1402786906474824e+02,
       "time_unit": "us",
-      "items_per_second": 1.0964067443149365e+12
+      "items_per_second": 1.0451721890196829e+12
     },
     {
       "name": "BM_CudaMatrixMulNaive/1024/manual_time",
@@ -138,11 +138,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 462,
-      "real_time": 1.5234505289044721e+03,
-      "cpu_time": 1.5902993787878790e+03,
+      "iterations": 481,
+      "real_time": 1.4784624058590614e+03,
+      "cpu_time": 1.5392884012474030e+03,
       "time_unit": "us",
-      "items_per_second": 1.4096182365332703e+12
+      "items_per_second": 1.4525115007927466e+12
     },
     {
       "name": "BM_CudaMatrixMulShmem/16/manual_time",
@@ -153,11 +153,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 9641,
-      "real_time": 5.4863214995311935e+01,
-      "cpu_time": 1.0665619105901867e+02,
+      "iterations": 13390,
+      "real_time": 4.5470914989153428e+01,
+      "cpu_time": 8.7889197460791692e+01,
       "time_unit": "us",
-      "items_per_second": 1.4931680545334440e+08
+      "items_per_second": 1.8015911933934274e+08
     },
     {
       "name": "BM_CudaMatrixMulShmem/32/manual_time",
@@ -168,11 +168,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 23088,
-      "real_time": 3.5895309761485748e+01,
-      "cpu_time": 6.2629597713097731e+01,
+      "iterations": 10000,
+      "real_time": 5.0874732766486517e+01,
+      "cpu_time": 9.6882960499999982e+01,
       "time_unit": "us",
-      "items_per_second": 1.8257538501678438e+09
+      "items_per_second": 1.2881836706800654e+09
     },
     {
       "name": "BM_CudaMatrixMulShmem/64/manual_time",
@@ -183,11 +183,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 20617,
-      "real_time": 3.6300370358383987e+01,
-      "cpu_time": 6.1731948683125594e+01,
+      "iterations": 11712,
+      "real_time": 5.8620931698350063e+01,
+      "cpu_time": 1.1052023787568312e+02,
       "time_unit": "us",
-      "items_per_second": 1.4443048234049482e+10
+      "items_per_second": 8.9436995423045540e+09
     },
     {
       "name": "BM_CudaMatrixMulShmem/128/manual_time",
@@ -198,11 +198,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 19446,
-      "real_time": 3.8465291787343844e+01,
-      "cpu_time": 6.4685007867941962e+01,
+      "iterations": 13934,
+      "real_time": 5.1184838225718899e+01,
+      "cpu_time": 9.2956704894502536e+01,
       "time_unit": "us",
-      "items_per_second": 1.0904126304795232e+11
+      "items_per_second": 8.1944266024708923e+10
     },
     {
       "name": "BM_CudaMatrixMulShmem/256/manual_time",
@@ -213,11 +213,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 9599,
-      "real_time": 6.7876683812577085e+01,
-      "cpu_time": 9.8921581935618363e+01,
+      "iterations": 10451,
+      "real_time": 6.5154241311180670e+01,
+      "cpu_time": 8.8508401684049417e+01,
       "time_unit": "us",
-      "items_per_second": 4.9434400909524982e+11
+      "items_per_second": 5.1499996507889587e+11
     },
     {
       "name": "BM_CudaMatrixMulShmem/512/manual_time",
@@ -228,11 +228,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 3422,
-      "real_time": 1.9321195074492630e+02,
-      "cpu_time": 2.2745268439509044e+02,
+      "iterations": 3417,
+      "real_time": 2.1759677846895030e+02,
+      "cpu_time": 2.5228471583260128e+02,
       "time_unit": "us",
-      "items_per_second": 1.3893315344369248e+12
+      "items_per_second": 1.2336370873170076e+12
     },
     {
       "name": "BM_CudaMatrixMulShmem/1024/manual_time",
@@ -243,11 +243,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 587,
-      "real_time": 1.2058368096765896e+03,
-      "cpu_time": 1.2802154770017050e+03,
+      "iterations": 548,
+      "real_time": 1.2451626286454443e+03,
+      "cpu_time": 1.3069034178832114e+03,
       "time_unit": "us",
-      "items_per_second": 1.7809073589119939e+12
+      "items_per_second": 1.7246611796694775e+12
     },
     {
       "name": "BM_CudaMatrixMulWmma/16/manual_time",
@@ -258,11 +258,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 12530,
-      "real_time": 5.6177948581029142e+01,
-      "cpu_time": 1.0650749281723868e+02,
+      "iterations": 19424,
+      "real_time": 2.8744298180949173e+01,
+      "cpu_time": 5.1237936676276782e+01,
       "time_unit": "us",
-      "items_per_second": 1.4582234145100796e+08
+      "items_per_second": 2.8499565195261586e+08
     },
     {
       "name": "BM_CudaMatrixMulWmma/32/manual_time",
@@ -273,11 +273,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 8717,
-      "real_time": 7.5464164246302261e+01,
-      "cpu_time": 1.3429868544223950e+02,
+      "iterations": 23036,
+      "real_time": 2.9098696301337643e+01,
+      "cpu_time": 5.1277649331481278e+01,
       "time_unit": "us",
-      "items_per_second": 8.6843869079503202e+08
+      "items_per_second": 2.2521971198066139e+09
     },
     {
       "name": "BM_CudaMatrixMulWmma/64/manual_time",
@@ -288,11 +288,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 8804,
-      "real_time": 6.8174978608780734e+01,
-      "cpu_time": 1.2066734018627862e+02,
+      "iterations": 22323,
+      "real_time": 3.2889282629504649e+01,
+      "cpu_time": 5.6294349863369533e+01,
       "time_unit": "us",
-      "items_per_second": 7.6903287789586973e+09
+      "items_per_second": 1.5940998346058981e+10
     },
     {
       "name": "BM_CudaMatrixMulWmma/128/manual_time",
@@ -303,11 +303,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 10000,
-      "real_time": 5.3574207968078298e+01,
-      "cpu_time": 1.0462794569999971e+02,
+      "iterations": 17491,
+      "real_time": 3.5345583431050869e+01,
+      "cpu_time": 6.0178405351323562e+01,
       "time_unit": "us",
-      "items_per_second": 7.8289612839430817e+10
+      "items_per_second": 1.1866557552181558e+11
     },
     {
       "name": "BM_CudaMatrixMulWmma/256/manual_time",
@@ -318,11 +318,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 10480,
-      "real_time": 6.4662909953862382e+01,
-      "cpu_time": 1.2289963244274811e+02,
+      "iterations": 21912,
+      "real_time": 3.7368004372058834e+01,
+      "cpu_time": 6.1294901560788681e+01,
       "time_unit": "us",
-      "items_per_second": 5.1891311454961450e+11
+      "items_per_second": 8.9794551686280701e+11
     },
     {
       "name": "BM_CudaMatrixMulWmma/512/manual_time",
@@ -333,11 +333,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 8209,
-      "real_time": 9.4295190139663333e+01,
-      "cpu_time": 1.4723673346327169e+02,
+      "iterations": 11690,
+      "real_time": 5.7556355114583532e+01,
+      "cpu_time": 8.0601490504705112e+01,
       "time_unit": "us",
-      "items_per_second": 2.8467566118951826e+12
+      "items_per_second": 4.6638717039256064e+12
     },
     {
       "name": "BM_CudaMatrixMulWmma/1024/manual_time",
@@ -348,11 +348,11 @@
       "repetitions": 1,
       "repetition_index": 0,
       "threads": 1,
-      "iterations": 2898,
-      "real_time": 2.4907520206695256e+02,
-      "cpu_time": 2.8307025293305776e+02,
+      "iterations": 2938,
+      "real_time": 2.4438469708878836e+02,
+      "cpu_time": 2.8564714057181686e+02,
       "time_unit": "us",
-      "items_per_second": 8.6218283882903223e+12
+      "items_per_second": 8.7873081808383008e+12
     }
   ]
 }
