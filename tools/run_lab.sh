@@ -46,6 +46,9 @@ if [ "${LAB}" = "work3" ]; then
 elif [ "${LAB}" = "work4" ]; then
   TARGET="BM_CudaMatrixMulWmma"
   REF="BM_CudaMatrixMulShmem"
+elif [ "${LAB}" = "work5" ]; then
+  TARGET="BM_CudaVectorRedBr"
+  REF="BM_CudaVectorRedNobr"
 else
   TARGET=$(python3 -c "import json; data=json.load(open('${RESULTS_DIR}/benchmark_results.json')); print([b['name'].split('/')[0] for b in data['benchmarks'] if 'cuda' in b['name'].lower()][0])")
   REF=$(python3 -c "import json; data=json.load(open('${RESULTS_DIR}/benchmark_results.json')); print([b['name'].split('/')[0] for b in data['benchmarks'] if 'eigen' in b['name'].lower() or 'cpu' in b['name'].lower()][0])")
