@@ -21,7 +21,8 @@ enum class Strategy { Naive, SharedMemory, Wmma };
 
 template <work1::core::AtomK AtomT>
 void matrix_multiply_wmma(
-    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result) {
+    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result,
+    bool synchronize = true) {
   static_assert(std::is_same_v<AtomT, half>, "WMMA kernel requires half precision");
 
   if (lhs.ncols() != rhs.nrows()) {
@@ -35,11 +36,18 @@ void matrix_multiply_wmma(
         "rhs.ncols()");
   }
 
-  if (lhs.nrows() == 0 || lhs.ncols() == 0 || rhs.ncols() == 0) {
+  if (lhs.nrows() == 0 || rhs.ncols() == 0) {
     return;
   }
 
-  constexpr unsigned int warp_count_y = 4;
+  // Direct WMMA loads require complete, aligned tiles.
+  if (lhs.nrows() % kernels::wmma_m != 0 ||
+      lhs.ncols() % kernels::wmma_k != 0 ||
+      rhs.ncols() % kernels::wmma_n != 0) {
+    throw std::invalid_argument("WMMA matrix dimensions must be multiples of 16");
+  }
+
+  constexpr unsigned int warp_count_y = kernels::wmma_warps_per_block;
   const dim3 block_size(32, warp_count_y);
 
   const dim3 grid_size(
@@ -51,21 +59,24 @@ void matrix_multiply_wmma(
       lhs.view(), rhs.view(), result.view());
 
   work1::core::utils::cuda_check(cudaGetLastError());
-  work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  if (synchronize) {
+    work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  }
 }
 
 template <work1::core::AtomK AtomT>
 void matrix_multiply(const Matrix<AtomT>& lhs,
     const Matrix<AtomT>& rhs,
     Matrix<AtomT>& result,
-    Strategy strategy = Strategy::Wmma) {
+    Strategy strategy = Strategy::Wmma,
+    bool synchronize = true) {
   if (strategy == Strategy::Naive) {
-    work3::core::matrix_multiply(lhs, rhs, result, work3::core::Strategy::Naive);
+    work3::core::matrix_multiply(lhs, rhs, result, work3::core::Strategy::Naive, synchronize);
   } else if (strategy == Strategy::SharedMemory) {
-    work3::core::matrix_multiply(lhs, rhs, result, work3::core::Strategy::SharedMemory);
+    work3::core::matrix_multiply(lhs, rhs, result, work3::core::Strategy::SharedMemory, synchronize);
   } else {
     if constexpr (std::is_same_v<AtomT, half>) {
-      matrix_multiply_wmma(lhs, rhs, result);
+      matrix_multiply_wmma(lhs, rhs, result, synchronize);
     } else {
       throw std::invalid_argument("WMMA strategy is only supported for half precision");
     }

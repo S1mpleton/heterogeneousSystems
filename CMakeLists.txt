@@ -7,6 +7,11 @@ set(CMAKE_CUDA_STANDARD 20)
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Eigen is used as a CPU reference, not inside CUDA kernels.
+add_compile_definitions(EIGEN_NO_CUDA)
+
+enable_testing()
+
 include(cmake/deps/deps_ops.cmake)
 include(cmake/deps/eigen.cmake)
 include(cmake/deps/gtest.cmake)

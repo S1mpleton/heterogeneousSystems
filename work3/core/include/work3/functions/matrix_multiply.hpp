@@ -19,7 +19,8 @@ enum class Strategy { Naive, SharedMemory };
 
 template <work1::core::AtomK AtomT>
 void matrix_multiply_naive(
-    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result) {
+    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result,
+    bool synchronize = true) {
 
   if (lhs.ncols() != rhs.nrows()) {
     throw std::invalid_argument(
@@ -32,7 +33,7 @@ void matrix_multiply_naive(
         "rhs.ncols()");
   }
 
-  if (lhs.nrows() == 0 || lhs.ncols() == 0 || rhs.ncols() == 0) {
+  if (lhs.nrows() == 0 || rhs.ncols() == 0) {
     return;
   }
 
@@ -48,12 +49,15 @@ void matrix_multiply_naive(
       lhs.view(), rhs.view(), result.view());
 
   work1::core::utils::cuda_check(cudaGetLastError());
-  work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  if (synchronize) {
+    work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  }
 }
 
 template <work1::core::AtomK AtomT>
 void matrix_multiply_shmem(
-    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result) {
+    const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs, Matrix<AtomT>& result,
+    bool synchronize = true) {
 
   if (lhs.ncols() != rhs.nrows()) {
     throw std::invalid_argument(
@@ -66,7 +70,7 @@ void matrix_multiply_shmem(
         "rhs.ncols()");
   }
 
-  if (lhs.nrows() == 0 || lhs.ncols() == 0 || rhs.ncols() == 0) {
+  if (lhs.nrows() == 0 || rhs.ncols() == 0) {
     return;
   }
 
@@ -80,18 +84,21 @@ void matrix_multiply_shmem(
       lhs.view(), rhs.view(), result.view());
 
   work1::core::utils::cuda_check(cudaGetLastError());
-  work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  if (synchronize) {
+    work1::core::utils::cuda_check(cudaDeviceSynchronize());
+  }
 }
 
 template <work1::core::AtomK AtomT>
 void matrix_multiply(const Matrix<AtomT>& lhs,
     const Matrix<AtomT>& rhs,
     Matrix<AtomT>& result,
-    Strategy strategy = Strategy::SharedMemory) {
+    Strategy strategy = Strategy::SharedMemory,
+    bool synchronize = true) {
   if (strategy == Strategy::Naive) {
-    matrix_multiply_naive(lhs, rhs, result);
+    matrix_multiply_naive(lhs, rhs, result, synchronize);
   } else {
-    matrix_multiply_shmem(lhs, rhs, result);
+    matrix_multiply_shmem(lhs, rhs, result, synchronize);
   }
 }
 

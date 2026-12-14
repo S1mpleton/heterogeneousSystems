@@ -14,4 +14,4 @@ cuda_setup_targets(
   FEATURES cxx_std_20
 )
 
-gtest_discover_tests(hsys_tests_work3)
+gtest_discover_tests(hsys_tests_work3 TEST_PREFIX work3.)

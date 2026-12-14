@@ -31,8 +31,13 @@ struct Data {
       , data_(nullptr) {
     if (size_) {
       utils::cuda_check(cudaMalloc(&data_, byte_size()));
-      utils::cuda_check(
-          cudaMemcpy(data_, other.data_, byte_size(), cudaMemcpyDeviceToDevice));
+      try {
+        utils::cuda_check(
+            cudaMemcpy(data_, other.data_, byte_size(), cudaMemcpyDeviceToDevice));
+      } catch (...) {
+        cudaFree(data_);
+        throw;
+      }
     }
   }
 
@@ -49,17 +54,9 @@ struct Data {
     }
 
     if (size_ != other.size_) {
-      if (data_) {
-        cudaFree(data_);
-      }
-
-      size_ = other.size_;
-
-      if (size_) {
-        utils::cuda_check(cudaMalloc(&data_, byte_size()));
-      } else {
-        data_ = nullptr;
-      }
+      Data copy(other);
+      *this = static_cast<Data&&>(copy);
+      return *this;
     }
 
     if (data_) {

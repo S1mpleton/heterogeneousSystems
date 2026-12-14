@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <stdexcept>
 #include <vector>
 
 #include <work1/entities/data.hpp>
@@ -25,6 +26,9 @@ class Matrix {
   Matrix(std::size_t nrows, std::size_t ncols, const std::vector<AtomT>& host_data)
       : data_(std::make_shared<work1::core::Data<AtomT>>(nrows * ncols))
       , view_(data_->data(), nrows, ncols) {
+    if (host_data.size() != size()) {
+      throw std::invalid_argument("Host data size does not match matrix dimensions");
+    }
     data_->copy_from_host(host_data.data());
   }
 

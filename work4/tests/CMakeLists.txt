@@ -15,3 +15,5 @@ cuda_setup_targets(
   CUDA_MIN_ARCH 75
   FEATURES cxx_std_20
 )
+
+gtest_discover_tests(hsys_tests_work4 TEST_PREFIX work4.)

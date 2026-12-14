@@ -5,10 +5,12 @@
 #include <vector>
 
 #include <work1/utils/cuda_check.hpp>
+#include <work1/utils/cuda_event.hpp>
 #include <work2/entities/matrix.hpp>
 #include <work3/functions/matrix_multiply.hpp>
 
 using hsys::work1::core::utils::cuda_check;
+using hsys::work1::core::utils::CudaEvent;
 using hsys::work2::core::Matrix;
 using hsys::work3::core::matrix_multiply;
 using hsys::work3::core::Strategy;
@@ -24,27 +26,25 @@ static void BM_CudaMatrixMul(benchmark::State& state) {
   Matrix<float> b(n, n, host_b);
   Matrix<float> c(n, n);
 
-  cudaEvent_t start{};
-  cudaEvent_t stop{};
-  cuda_check(cudaEventCreate(&start));
-  cuda_check(cudaEventCreate(&stop));
+  CudaEvent start;
+  CudaEvent stop;
+
+  // Warm up outside the measured loop.
+  matrix_multiply(a, b, c, S);
 
   for (auto _ : state) {
-    cuda_check(cudaEventRecord(start));
+    cuda_check(cudaEventRecord(start.get()));
 
-    matrix_multiply(a, b, c, S);
+    matrix_multiply(a, b, c, S, false);
 
-    cuda_check(cudaEventRecord(stop));
-    cuda_check(cudaEventSynchronize(stop));
+    cuda_check(cudaEventRecord(stop.get()));
+    cuda_check(cudaEventSynchronize(stop.get()));
 
     float elapsed_ms = 0.0f;
-    cuda_check(cudaEventElapsedTime(&elapsed_ms, start, stop));
+    cuda_check(cudaEventElapsedTime(&elapsed_ms, start.get(), stop.get()));
 
     state.SetIterationTime(static_cast<double>(elapsed_ms) / 1000.0);
   }
-
-  cuda_check(cudaEventDestroy(start));
-  cuda_check(cudaEventDestroy(stop));
 
   // 2 * N^3 FLOPs for NxN matrix multiplication
   state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * 2

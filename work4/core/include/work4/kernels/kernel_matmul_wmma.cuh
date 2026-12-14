@@ -16,6 +16,7 @@ using namespace nvcuda;
 constexpr int wmma_m = 16;
 constexpr int wmma_n = 16;
 constexpr int wmma_k = 16;
+constexpr int wmma_warps_per_block = 4;
 
 template <work1::core::AtomK AtomT>
 __global__ void kernel_matmul_wmma(work2::core::MatrixView<AtomT> lhs,
@@ -35,9 +36,9 @@ __global__ void kernel_matmul_wmma(work2::core::MatrixView<AtomT> lhs,
 
   wmma::fragment<wmma::matrix_a, wmma_m, wmma_n, wmma_k, half, wmma::row_major> a_frag;
   wmma::fragment<wmma::matrix_b, wmma_m, wmma_n, wmma_k, half, wmma::row_major> b_frag;
-  wmma::fragment<wmma::accumulator, wmma_m, wmma_n, wmma_k, half> c_frag;
+  wmma::fragment<wmma::accumulator, wmma_m, wmma_n, wmma_k, float> c_frag;
 
-  wmma::fill_fragment(c_frag, __float2half(0.0f));
+  wmma::fill_fragment(c_frag, 0.0f);
 
   const std::size_t k_len = lhs.ncols();
 
@@ -47,7 +48,14 @@ __global__ void kernel_matmul_wmma(work2::core::MatrixView<AtomT> lhs,
     wmma::mma_sync(c_frag, a_frag, b_frag, c_frag);
   }
 
-  wmma::store_matrix_sync(&result(i, j), c_frag, result.ncols(), wmma::mem_row_major);
+  // One aligned FP32 tile per warp; round to FP16 only once at the end.
+  __shared__ __align__(32) float tiles[wmma_warps_per_block][wmma_m * wmma_n];
+  float* tile = tiles[threadIdx.y];
+  wmma::store_matrix_sync(tile, c_frag, wmma_n, wmma::mem_row_major);
+  __syncwarp();
+  for (unsigned int p = threadIdx.x; p < wmma_m * wmma_n; p += warpSize) {
+    result(i + p / wmma_n, j + p % wmma_n) = __float2half_rn(tile[p]);
+  }
 }
 
 }  // namespace hsys::work4::core::kernels

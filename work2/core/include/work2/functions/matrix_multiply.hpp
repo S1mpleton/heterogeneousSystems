@@ -28,7 +28,7 @@ void matrix_multiply(const Matrix<AtomT>& lhs,
   }
 
 
-  if (lhs.nrows() == 0 || lhs.ncols() == 0 || rhs.ncols() == 0) {
+  if (lhs.nrows() == 0 || rhs.ncols() == 0) {
     return;
   }
 
